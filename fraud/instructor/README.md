@@ -20,7 +20,7 @@ It creates tenants strictly one at a time. Many tenants at once starve the Flux 
 
 After a cluster is ready (its machine is `Running`), each participant gets on the bastion:
 
-* a user with the dashboard password, and `~/workshop` with `README.md`, `manifests/` and `app/`, where `tenant-dallasXX` and `dallasXX` in `manifests/` are replaced with the participant's own name;
+* a user with the dashboard password, and `~/workshop` with `README.md` (from `fraud/en/` or `fraud/ru/`, in the session language), `manifests/` and `app/`, where `tenant-dallasXX` and `dallasXX` in `manifests/` are replaced with the participant's own name;
 * `~/.kube/config` with two contexts: `tenant` (the service account token, namespace `tenant-dallasNN`) and `fraud` (the cluster's admin credentials; server `https://kubernetes-fraud.tenant-dallasNN.svc.cozy.local:6443` with `tls-server-name: kubernetes-fraud.tenant-dallasNN.svc`, because the API certificate does not include the `cozy.local` name);
 * `terminals.yaml` applied with the `fraud` context.
 
