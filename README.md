@@ -1,103 +1,35 @@
-# Cozystack Migration Workshop
+# Cozystack workshops
 
-A hands-on workshop for people who administer **VMware vSphere** and want to
-understand **Cozystack** — not from slides, but with their hands on a real
-cluster. Kubernetes knowledge is not required: everything is explained along the
-way, through what you already know from vSphere.
+Hands-on workshops on [Cozystack](https://cozystack.io), an open-source platform for building clouds. Every workshop runs on a real Cozystack cluster: participants order databases and virtual machines, write manifests, keep their infrastructure in Git and break and fix things themselves. Kubernetes knowledge is not required; each workshop explains what it needs along the way.
 
-This repository holds the workshop in **English and Russian**. The prose is
-translated; the executable content (commands, manifests, scripts, code) is one
-English copy, byte-identical in both, so a lab runs the same either way.
+[Русская версия](README.ru.md)
 
-## Languages
+## The workshops
 
-| Directory | Language | Status |
-|-----------|----------|--------|
-| [`ru/`](ru/) | Russian — the authored source of truth | complete |
-| [`en/`](en/) | English — translated from Russian | complete |
+| Directory | Workshop | Length | How participants work |
+|---|---|---|---|
+| [`labs/`](labs/) | Sixteen self-paced labs on Cozystack for people who administer VMware vSphere: from your own Kubernetes cluster to registries, caches, secrets, analytics, VMs and your own catalog app | about 9 hours, one lab per evening | from a laptop or through a shared VM (the bastion) |
+| [`vmware/`](vmware/) | Move a VMware VM to Cozystack: convert its disk, replace PostgreSQL and Kafka with managed services, run day-two operations | about 3 hours | from a laptop or through the bastion |
+| [`fraud/`](fraud/) | Build real-time card fraud detection on Cozystack around a legacy authorization switch, then run it through a traffic spike and a node failure | about 2 hours | through the bastion |
 
-Russian is where the text is written and edited first; English is translated
-from Russian and polished to the same quality. See [`STYLE.md`](STYLE.md) for the translation rules and
-[`GLOSSARY.md`](GLOSSARY.md) for the canonical terminology.
+Each workshop directory holds the participant materials in English (`en/`) and Russian (`ru/`) and a folder for the host who runs the session (`instructor/`). Start with the workshop's own `README.md`: it explains which variant to choose and where everything lives.
 
-## Fraud detection workshop
+The repository root also has:
 
-[`fraud/`](fraud/) holds a separate, two-hour workshop: a real-time card fraud
-detection system built on Cozystack around a legacy authorization switch on a VM,
-with Kafka, Redis and PostgreSQL from the catalog, a scoring service in the
-participant's own Kubernetes cluster, and a small language model that explains
-every blocked payment. It runs through the bastion, in English. Its host notes
-are in [`fraud/instructor/`](fraud/instructor/).
+- [`instructor/monitor/`](instructor/monitor/) — a tool for the host that records the terminals of participants on the bastion and shows them side by side in a browser, for any workshop that runs through the bastion;
+- [`GLOSSARY.md`](GLOSSARY.md) — the canonical terms in both languages;
+- [`STYLE.md`](STYLE.md) — the rules for writing and translating the materials.
 
-## What is inside each language
+## What is translated and what stays identical
 
-Every language directory is a complete, self-contained copy of the workshop with
-two ways to take it — pick the one your host tells you:
+The prose is translated: every `README.md`, the human-language comments inside manifests, scripts and code, the on-screen output of the check scripts and the content of the demo applications. Everything that executes stays byte-identical in both languages: commands, code, YAML keys and identifiers, file and directory names, exit codes and the strings a check script matches in program output. A lab therefore runs the same way whichever language the participant reads. Russian is written first, and English is translated from it and reviewed to the same standard.
 
-| | `laptop/` — from your own laptop | `bastion/` — through a shared VM |
-|---|---|---|
-| **Tools** | you install them: `kubectl`, `virtctl`, `kubelogin` | already installed on the VM |
-| **Cluster access** | kubeconfig from the dashboard, browser login | you SSH in, access is already set up |
-| **Git** | you clone your GitLab repository | already cloned on the VM |
+## Contributing
 
-Inside each of `laptop/` and `bastion/`:
-
-- `README.md` — the route: you write every manifest into your own Git repository, Flux applies it, and you convert and fix the VM by hand
-- `labs/00-cluster` … `labs/15-monday` — the sixteen labs, each with its own
-  `README.md`, manifests, and a `check.sh` that verifies the lab worked
-- `scripts/orders-schema.sql` — the database schema the migrated application needs
-- `check/` — the shared library the per-lab `check.sh` scripts build on
-
-At the root of each language:
-
-- `README.md` — how to choose your path
-- `CONVENTIONS.md` — writing and structure conventions for the labs
-- `REQUIREMENTS.md` — what a venue needs to run the workshop
-- `demo/` — a small demo the host can run
-
-## What is localized, and what stays identical
-
-Localized into both languages: all prose (each `README.md`, `CONVENTIONS.md`,
-`REQUIREMENTS.md`), the human-language **comments**
-inside the shipped manifests, scripts and code, the **on-screen output** of each
-`check.sh`, and the **demo applications' content** — the guest-pass sample data,
-the text the apps print and render, and the reader-facing interface. Each
-language uses one canonical demo dataset (native names, departments, entrances,
-pass types), so a lab's seed data, its queries, its `check.sh` and the
-surrounding prose all agree.
-
-Kept byte-identical across both languages, so a lab runs the same everywhere:
-commands, code, YAML keys and identifiers, control flow, file and directory
-names, format specifiers, exit codes, the strings a `check.sh` matches against
-program output, and the functional fill-in placeholders. The executable content
-of every code block is identical across languages, and the technical terms fixed
-in [`GLOSSARY.md`](GLOSSARY.md) are kept verbatim.
-
-Real-world markers are deliberately neutral: the sample scenario carries no
-country-specific car plates, vehicle brands or email domains — each is rendered
-in a form natural to the language (or a neutral one), including in the Russian
-source.
-
-## How the translations were made
-
-Russian is authored first. English is translated from Russian and polished to
-flagship quality. The prose was then reviewed by **five independent reviewers**, each
-on a different lens — technical accuracy, terminology against
-[`GLOSSARY.md`](GLOSSARY.md), literary fluency, absence of anglicisms, and
-structural integrity (code/output byte-identity, Markdown parity) — and every
-finding was applied before the language was committed.
+1. Change the Russian text under `<workshop>/ru/` first, then carry the change into `<workshop>/en/`.
+2. When a manifest, script or piece of code changes, copy it verbatim into both languages; only prose, comments, on-screen output and demo content differ between them.
+3. Keep terms in line with [`GLOSSARY.md`](GLOSSARY.md) and the voice in [`STYLE.md`](STYLE.md).
 
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE). See [`NOTICE`](NOTICE).
-
-## Contributing a fix or a translation
-
-1. Edit the **Russian** source under `ru/` (that is where meaning is decided).
-2. Re-generate or hand-carry the change into `en/` (the pivot), then into the
-   other language trees.
-3. Keep terminology in line with [`GLOSSARY.md`](GLOSSARY.md) and the voice in
-   [`STYLE.md`](STYLE.md).
-4. Never let the executable content diverge between languages — if you change a
-   manifest or a script's code, copy it verbatim into both languages; only prose,
-   comments, on-screen output and demo content are localized per language.
